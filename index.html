@@ -98,12 +98,12 @@
       <article>
         <h2>Watching each other</h2>
         <p><b>Herding</b> is taking your opinion from your neighbours instead of from the facts. Here each trader holds an opinion (buy or sell) and keeps it until something pushes hard enough the other way: the neighbours, the recent trend, or private doubt.</p>
-        <p data-claim="herdTails"></p>
         <p><b>Excess kurtosis</b> counts how much more often huge days happen than a bell curve allows. Zero is a bell curve. Bigger means fatter tails.</p>
+        <p data-claim="herdTails"></p>
         <p data-claim="bubbles"></p>
         <p>So herding does not promise a bubble. It makes one possible.</p>
         <p data-claim="mania"></p>
-        <p>A herd that already agrees has nobody left to change its mind. It never crashes as far the other way, because nobody here can sell what they do not own.</p>
+        <p>A herd that already agrees has nobody left to change its mind. My guess for why it leans upward: nobody here can sell what they do not own.</p>
         <p class="pokes"><button data-preset="crowd" data-seed="33">A bubble that pops, around day 370 (seed 33, hand-picked)</button> <button data-preset="mania" data-seed="7">A stuck one (seed 7, hand-picked)</button> <button data-preset="alone" data-seed="7">Seed 7, no gossip</button></p>
       </article>
 
@@ -111,13 +111,14 @@
         <h2>The people who keep prices sane</h2>
         <p>A <b>fundamentalist</b> buys what looks cheap against value and sells what looks dear. Put only them in the room and there is nothing left to argue about.</p>
         <p data-claim="sane"></p>
-        <p>Crank up price impact times eagerness past 2 and they overshoot, each swing bigger than the last. There is no slider for that, but the test file checks it.</p>
+        <p><b>Price impact</b> is how far an order moves the price. Multiply it by how eagerly they trade: past 2, they overshoot, overshoot back, and the gap stops dying out. There is no slider for that, but the test file checks it.</p>
         <p class="pokes"><button data-preset="sane">Only fundamentalists</button></p>
       </article>
 
       <article>
         <h2>Calm, calm, calm, chaos</h2>
         <p><b>Volatility clustering</b> means wild days arrive in bunches. A noisy day says the next one will probably be noisy too. Real markets do this. Look at the bars under the tape.</p>
+        <p><b>Autocorrelation</b> is how much today resembles the days just before: 0 is not at all, 1 is completely.</p>
         <p data-claim="clustering"></p>
         <p data-claim="fatTails"></p>
         <p data-claim="herdClustering"></p>
@@ -128,10 +129,10 @@
 
       <article>
         <h2>Betting your edge</h2>
-        <p><b>Kelly</b> traders size each bet by how good it looks and how shaky the market is; here they bet half the textbook amount. <b>Overconfident</b> ones trust their own guess too much and bet bigger for it. Both get the same borrowing limit and the same appetite for risk.</p>
+        <p><b>Kelly</b> traders size each bet by how good it looks and how shaky the market is; here they bet half the textbook amount. <b>Overconfident</b> ones trust their own guess too much and bet bigger for it. Both are drawn from the same spread of traits and get the same borrowing limit. Kelly ignores risk appetite and lets the formula set the size.</p>
         <p data-claim="kelly"></p>
         <p data-claim="kellyCaveat"></p>
-        <p>One more reason for caution: in this crowd big bets overshoot and snap back the next day, so the tape saws. A patient value bettor likes that sort of market.</p>
+        <p>One more reason for caution: in this crowd big bets overshoot and snap back the next day, so the tape saws. My guess is that this helps Kelly, who buys cheap and sells dear.</p>
         <p class="pokes"><button data-preset="blowup">Run the duel</button></p>
       </article>
 
@@ -149,6 +150,7 @@
         <p>Money is counted in whole cents and shares in millionths, so neither appears or vanishes. Paper wealth can, because the price moves.</p>
         <p>Limits: nobody can sell short, the lender charges no interest, and the market maker never goes bust. It is a toy. It says what these rules do, not what your pension will do.</p>
         <p data-claim="predictable"></p>
+        <p class="pokes"><button id="one-day">Watch a single day go by</button></p>
         <p class="note" id="provenance"></p>
       </article>
     </div>

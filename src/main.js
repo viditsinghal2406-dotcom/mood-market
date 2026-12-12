@@ -108,7 +108,13 @@ for (const [key, preset] of Object.entries(PRESETS)) {
 }
 
 $('play').addEventListener('click', () => setPlaying(!playing));
-$('step').addEventListener('click', () => { setPlaying(false); step(market); dirty = true; });
+function oneDay() {
+  setPlaying(false);
+  step(market);
+  dirty = true;
+}
+$('step').addEventListener('click', oneDay);
+$('one-day').addEventListener('click', () => { oneDay(); $('ticker').scrollIntoView(); });
 $('reset').addEventListener('click', restart);
 $('seed').addEventListener('change', () => change({ seed: decodeSettings(`#seed=${$('seed').value}`).seed }));
 $('new-seed').addEventListener('click', () => change({ seed: Math.floor(Math.random() * 100000) }));
