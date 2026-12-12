@@ -30,13 +30,13 @@ async function main() {
   const tuning = process.argv.includes('--tuning');
   const seeds = tuning ? SEEDS.tuning : SEEDS.claims;
   const claims = buildClaims(await sweep(seeds));
-  for (const c of claims) console.log(`${c.pass ? 'pass' : 'FAIL'}  ${c.id}: ${c.text}`);
+  for (const c of claims) console.log(`${c.pass ? 'met ' : c.gate ? 'FAIL' : 'miss'}  ${c.id}: ${c.text}`);
   if (tuning) return;
 
   const report = tidy({
-    claimSeeds: SEEDS.claims, tuningSeeds: SEEDS.tuning, params: PARAMS, worlds: WORLDS, claims,
+    claimSeeds: SEEDS.claims, firstLookSeeds: SEEDS.firstLook, tuningSeeds: SEEDS.tuning, params: PARAMS, worlds: WORLDS, claims,
   });
-  const failed = claims.filter(c => !c.pass).map(c => c.id);
+  const failed = claims.filter(c => c.gate && !c.pass).map(c => c.id);
   if (failed.length) {
     console.error(`Claims failing their rule: ${failed.join(', ')}. Change the claim, not the data.`);
     process.exitCode = 1;

@@ -153,9 +153,11 @@ $('crowd').addEventListener('keydown', e => {
 
 function sweepReport(rows) {
   const mid = key => median(rows.map(r => r[key]));
-  const bubbled = rows.filter(r => r.peak > BUBBLE_RATIO).length;
+  const high = rows.filter(r => r.peak > BUBBLE_RATIO).length;
+  const fresh = rows.filter(r => r.fresh).length;
   const lines = [
-    ['Worlds with a bubble after day 200', `${bubbled} of ${rows.length}`],
+    ['Worlds that grew a new bubble from calm after day 200', `${fresh} of ${rows.length}`],
+    ['Worlds with price 30% over value at any time after day 200', `${high} of ${rows.length}`],
     ['Typical gap between price and value', `${(mid('gap') * 100).toFixed(1)}%`],
     ['Excess kurtosis (a bell curve is 0)', mid('kurtosis').toFixed(2)],
     ['Volatility clustering (0 is none)', mid('absAcf').toFixed(2)],
@@ -203,7 +205,7 @@ for (const p of document.querySelectorAll('[data-claim]')) {
   p.textContent = report.claims.find(c => c.id === p.dataset.claim).text;
 }
 const [firstSeed, lastSeed] = report.claimSeeds;
-$('provenance').textContent = `Claim numbers: seeds ${firstSeed} to ${lastSeed}, ${report.params.steps} days each with the first ${report.params.burnIn} thrown away. The build fails if they no longer match the code.`;
+$('provenance').textContent = `Claim numbers: seeds ${firstSeed} to ${lastSeed}, ${report.params.steps} days each; measures of tails and gaps skip the first ${report.params.burnIn}. Some rules were reworded after a first look at seeds ${report.firstLookSeeds.join(' to ')}. They were then frozen, and these numbers were run afterwards. The build fails if they no longer match the code.`;
 
 window.addEventListener('hashchange', () => { settings = decodeSettings(location.hash); show(); restart(); });
 window.addEventListener('resize', () => { dirty = true; });

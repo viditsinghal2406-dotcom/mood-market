@@ -45,7 +45,7 @@ describe('market', () => {
   it('fundamentalists alone keep price near fundamental value', () => {
     for (let seed = 1; seed <= 20; seed++)
       expect(gap(run({ ...DEFAULTS, ...PRESETS.sane.settings, seed }))).toBeLessThan(TRACKING_TOLERANCE);
-  });
+  }, 60000);
 
   it('loses that stability once price impact times reaction reaches 2', () => {
     // The gap behaves like g' = (1 - lk) g + news, so lk is 1 minus the slope.

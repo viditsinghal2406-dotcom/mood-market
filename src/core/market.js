@@ -50,13 +50,15 @@ export function createMarket(settings, overrides = {}) {
       type: t.type, weights: t.weights, wealth: t.wealth, risk: t.risk, herding: t.herding,
       overconfidence: t.overconfidence, lossAversion: t.lossAversion, patience: t.patience,
       cash, shares, debt: 0, start: cash + valueCents(shares, START_PRICE),
-      peak: 0, opinion: 0, tilt: 0, bias: 0, ruinedAt: null,
+      peak: 0, opinion: 0, tilt: 0, bias: 0, ruinedAt: null, flips: 0,
     };
   });
   return {
     settings, params, rng, neighbours, traders,
     maker: { cash: 0, shares: 0, writeOff: 0, rounding: 0 },
     lender: { cash: 1e12, loans: 0 },
+    // Counters for the sweeps. They watch the run and never steer it.
+    tally: { traderDays: 0, debtDays: 0, kellyActs: 0, kellyAtCap: 0, kellyAtZero: 0, buys: 0, cutBuys: 0, marginSales: 0, bigDebtDays: 0 },
     t: 0,
     logF: Math.log(START_PRICE),
     logP: Math.log(START_PRICE),
@@ -86,6 +88,9 @@ function decide(m, i, price) {
   if (tr.type === 'kelly') {
     const fraction = p.kellyFraction * (gap / p.kellyHorizon) / m.variance;
     const target = Math.min(m.settings.leverage, Math.max(0, fraction)) * eq;
+    m.tally.kellyActs++;
+    if (fraction >= m.settings.leverage) m.tally.kellyAtCap++;
+    if (fraction <= 0) m.tally.kellyAtZero++;
     order = 0.2 * (target - valueCents(tr.shares, price));
   } else {
     const past = m.history.price;
@@ -102,7 +107,10 @@ function decide(m, i, price) {
     for (const j of m.neighbours[i]) crowd += m.traders[j].opinion;
     crowd /= m.neighbours[i].length || 1;
     const field = p.coupling * tr.herding * crowd + mood + p.sway * momentum / p.sigmaF;
-    if (Math.abs(field) > p.doubt) tr.opinion = Math.sign(field);
+    if (Math.abs(field) > p.doubt) {
+      if (tr.opinion === -Math.sign(field)) tr.flips++;
+      tr.opinion = Math.sign(field);
+    }
 
     // Value, momentum and noise are a steady flow of orders. The crowd's
     // opinion is a position: changing it means trading all at once.
@@ -117,7 +125,11 @@ function decide(m, i, price) {
   }
 
   const room = m.settings.leverage * eq - valueCents(tr.shares, price);
-  order = order > 0 ? Math.min(order, Math.max(0, room)) : order;
+  if (order > 0) {
+    m.tally.buys++;
+    if (order > room) m.tally.cutBuys++;
+    order = Math.min(order, Math.max(0, room));
+  }
   return Math.max(-tr.shares, Math.trunc((order / 100 / price) * SHARE));
 }
 
@@ -156,6 +168,7 @@ export function step(m) {
     if (broke || (tr.debt > 0 && eq < p.maintenance * valueCents(tr.shares, price))) {
       soldOut.add(tr);
       if (broke) tr.ruinedAt = m.t;
+      else m.tally.marginSales++;
       tr.opinion = -1;
       return -tr.shares;
     }
@@ -182,6 +195,13 @@ export function step(m) {
       repay(m, tr, tr.debt);
     }
     if (tr.ruinedAt !== null) tr.opinion = 0;
+    else {
+      m.tally.traderDays++;
+      if (tr.debt > 0) {
+        m.tally.debtDays++;
+        if (tr.debt > 0.1 * equity(tr, next)) m.tally.bigDebtDays++;
+      }
+    }
   });
 
   m.variance = 0.97 * m.variance + 0.03 * ret * ret;

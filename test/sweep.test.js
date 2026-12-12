@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { measure, winCount, signTestP, worldsForSeed, buildClaims, freshBubble, SEEDS, PASS_WINS } from '../src/core/sweep.js';
+import { measure, winCount, signTestP, worldsForSeed, buildClaims, freshBubble, ar1Residuals, SEEDS, PASS_WINS } from '../src/core/sweep.js';
+import { makeRng } from '../src/core/rng.js';
+import { autocorr } from '../src/core/stats.js';
 import { DEFAULTS, PRESETS } from '../src/core/settings.js';
 
 describe('sweep', () => {
@@ -48,10 +50,26 @@ describe('claims', () => {
 });
 
 describe('freshBubble', () => {
-  it('needs calm before it, and notices the pop', () => {
-    expect(freshBubble([1, 1.2, 1.4, 1.35], 0)).toEqual({ fresh: true, popped: false });
-    expect(freshBubble([1, 1.4, 1.1], 0)).toEqual({ fresh: true, popped: true });
-    expect(freshBubble([1.4, 1.2, 1.4], 0)).toEqual({ fresh: false, popped: false });
-    expect(freshBubble([1, 1.4, 1.4, 1.4], 3)).toEqual({ fresh: false, popped: false });
+  const read = ratio => freshBubble(ratio, 0);
+  it('counts a bubble as fresh only if the market was calm before it', () => {
+    expect(read([1, 1.2, 1.4, 1.35])).toMatchObject({ fresh: true, freshPopped: false, popped: false });
+    expect(read([1.4, 1.2, 1.4]).fresh).toBe(false);
+    expect(freshBubble([1, 1.4, 1.4, 1.4], 3).fresh).toBe(false);
+  });
+  it('notices a pop even when the bubble was never fresh', () => {
+    expect(read([1.4, 1.4, 1.1])).toMatchObject({ fresh: false, popped: true });
+  });
+  it('asks whether the fresh bubble itself came back down', () => {
+    expect(read([1.4, 1.1, 1.4])).toMatchObject({ fresh: true, freshPopped: false, popped: true });
+    expect(read([1, 1.4, 1.1]).freshPopped).toBe(true);
+  });
+});
+
+describe('ar1Residuals', () => {
+  it('removes day-to-day carry-over', () => {
+    const rng = makeRng(3, 'ar');
+    const r = [0];
+    for (let i = 1; i < 5000; i++) r.push(0.6 * r[i - 1] + rng.normal());
+    expect(Math.abs(autocorr(ar1Residuals(r), 1))).toBeLessThan(0.05);
   });
 });

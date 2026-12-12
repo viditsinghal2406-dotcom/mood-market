@@ -87,7 +87,7 @@
     </section>
 
     <section class="many">
-      <h2>One world is an anecdote</h2>
+      <h2>A hundred worlds at once</h2>
       <p>Everything above is a single history, and luck has a loud voice in it. This button runs your current crowd through 100 histories, starting at your seed, and reports the middle one. It takes a little while.</p>
       <button id="sweep">Run 100 worlds</button>
       <progress id="sweep-progress" max="100" value="0" hidden aria-label="Worlds finished"></progress>
@@ -101,15 +101,14 @@
         <p><b>Excess kurtosis</b> counts how much more often huge days happen than a bell curve allows. Zero is a bell curve. Bigger means fatter tails.</p>
         <p data-claim="herdTails"></p>
         <p data-claim="bubbles"></p>
-        <p>So herding does not promise a bubble. It makes one possible.</p>
+        <p>So herding does not promise a bubble.</p>
         <p data-claim="mania"></p>
-        <p>A herd that already agrees has nobody left to change its mind. My guess for why it leans upward: nobody here can sell what they do not own.</p>
         <p class="pokes"><button data-preset="crowd" data-seed="33">A bubble that pops, around day 370 (seed 33, hand-picked)</button> <button data-preset="mania" data-seed="7">A stuck one (seed 7, hand-picked)</button> <button data-preset="alone" data-seed="7">Seed 7, no gossip</button></p>
       </article>
 
       <article>
         <h2>The people who keep prices sane</h2>
-        <p>A <b>fundamentalist</b> buys what looks cheap against value and sells what looks dear. Put only them in the room and there is nothing left to argue about.</p>
+        <p>A <b>fundamentalist</b> buys what looks cheap against value and sells what looks dear. Here is a room with only them in it.</p>
         <p data-claim="sane"></p>
         <p><b>Price impact</b> is how far an order moves the price. Multiply it by how eagerly they trade: past 2, they overshoot, overshoot back, and the gap stops dying out. There is no slider for that, but the test file checks it.</p>
         <p class="pokes"><button data-preset="sane">Only fundamentalists</button></p>
@@ -129,17 +128,18 @@
 
       <article>
         <h2>Betting your edge</h2>
-        <p><b>Kelly</b> traders size each bet by how good it looks and how shaky the market is; here they bet half the textbook amount. <b>Overconfident</b> ones trust their own guess too much and bet bigger for it. Both are drawn from the same spread of traits and get the same borrowing limit. Kelly ignores risk appetite and lets the formula set the size.</p>
+        <p><b>Kelly</b> traders size each bet by how good it looks and how shaky the market is; here they aim at half the textbook amount. <b>Overconfident</b> ones trust their own guess too much and bet bigger for it. Both are drawn from the same spread of traits and get the same borrowing limit. Kelly ignores risk appetite and lets the formula set the size.</p>
+        <p data-claim="kellyLike"></p>
         <p data-claim="kelly"></p>
-        <p data-claim="kellyCaveat"></p>
-        <p>One more reason for caution: in this crowd big bets overshoot and snap back the next day, so the tape saws. My guess is that this helps Kelly, who buys cheap and sells dear.</p>
+        <p>In this crowd big bets overshoot and snap back the next day, so the tape saws.</p>
+        <p data-claim="kellyMachine"></p>
         <p class="pokes"><button data-preset="blowup">Run the duel</button></p>
       </article>
 
       <article>
-        <h2>Something I did not expect</h2>
+        <h2>Going broke without a herd</h2>
         <p data-claim="gossipRuin"></p>
-        <p>My guess: with no herd to hold them, everyone still reads the same price trend, keeps changing their mind, and keeps buying high and selling low together. A settled herd trades less. That is a guess. I have not isolated it.</p>
+        <p>I have not shown that the side-changing is what ruins them.</p>
         <p class="pokes"><button data-preset="alone">Herd mania, no gossip</button></p>
       </article>
 
@@ -148,15 +148,16 @@
         <p>Each day value takes a small random step. Each trader who bothers to act mixes four urges: cheapness (<b>value</b>), the recent trend (<b>momentum</b>), the neighbours (<b>herd</b>) and pure whim (<b>noise</b>). Their label is just the biggest one.</p>
         <p>There is no order book. A <b>market maker</b>, who takes the other side of every trade, moves the price by how lopsided the day was. No single day may move more than about 15%, like an exchange's circuit breaker. Everyone trades at the middle of the move.</p>
         <p>Money is counted in whole cents and shares in millionths, so neither appears or vanishes. Paper wealth can, because the price moves.</p>
-        <p>Limits: nobody can sell short, the lender charges no interest, and the market maker never goes bust. It is a toy. It says what these rules do, not what your pension will do.</p>
+        <p>Limits: nobody can sell short, the lender charges no interest, and the market maker never goes bust.</p>
         <p data-claim="predictable"></p>
+        <p data-claim="firstRules"></p>
         <p class="pokes"><button id="one-day">Watch a single day go by</button></p>
         <p class="note" id="provenance"></p>
       </article>
     </div>
   </main>
 
-  <footer><p>A little world to poke at. The numbers in the stories come from 100 seeds I did not use while tuning.</p></footer>
+  <footer><p>A little world to poke at. Some pass rules were reworded after a first look at seeds 1001 to 1100. The numbers in the stories come from seeds 2001 to 2100, run afterwards.</p></footer>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>
