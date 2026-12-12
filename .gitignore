@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.claude/
+CLAUDE.md
+PLAN*.md
+.env
+*.local.*
+*.log
+shots/
