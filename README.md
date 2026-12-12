@@ -55,7 +55,7 @@ The rules are in `src/core/sweep.js`. Some are gates: the build fails if one fai
 
 ## What I learned
 
-I suspected borrowing of fattening the tails. Borrowing gets used, but forced sales are rare, and turning it off changed the tails about as often one way as the other. Cutting the links between neighbours changed them a lot.
+I suspected borrowing of fattening the tails. Borrowing gets used, but forced sales are rare, and turning it off did not reliably change the tails. Cutting the links between neighbours did.
 
 The value path has its own random stream, so the two sides of a pair hear the same news.
 

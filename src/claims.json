@@ -1,7 +1,7 @@
 {
   "claimSeeds": [
-    1001,
-    1100
+    2001,
+    2100
   ],
   "firstLookSeeds": [
     1001,
@@ -163,23 +163,23 @@
       "text": "With only fundamentalists trading, price sat about 0.3% away from value in the typical world. The worst of 100 worlds averaged 0.8%.",
       "stats": {
         "gap": {
-          "p10": 0.00238429,
-          "median": 0.00294767,
-          "p90": 0.00453313,
-          "mean": 0.00326094
+          "p10": 0.00236931,
+          "median": 0.00290127,
+          "p90": 0.00504234,
+          "mean": 0.00332743
         },
-        "worst": 0.00793927,
+        "worst": 0.00763499,
         "lean": {
-          "p10": 0.00132169,
-          "median": 0.00243871,
-          "p90": 0.0044609,
-          "mean": 0.00265852
+          "p10": 0.00108256,
+          "median": 0.00237396,
+          "p90": 0.00493573,
+          "mean": 0.00269426
         },
         "crowdLean": {
-          "p10": 0.00288986,
-          "median": 0.0130446,
-          "p90": 0.0466019,
-          "mean": 0.0186581
+          "p10": 0.000108717,
+          "median": 0.0149498,
+          "p90": 0.0542937,
+          "mean": 0.0214692
         }
       }
     },
@@ -188,21 +188,21 @@
       "gate": true,
       "rule": "above zero and above its paired control in at least 80 of 100",
       "pass": true,
-      "text": "The usual crowd had fatter tails than a room of fundamentalists hearing the same news in 100 of 100 worlds (median excess kurtosis 2.62 against 0.11).",
+      "text": "The usual crowd had fatter tails than a room of fundamentalists hearing the same news in 100 of 100 worlds (median excess kurtosis 2.59 against 0.08).",
       "stats": {
         "wins": 100,
         "p": 7.88861e-31,
         "crowd": {
-          "p10": 1.6041,
-          "median": 2.62006,
-          "p90": 5.69556,
-          "mean": 4.25726
+          "p10": 1.60196,
+          "median": 2.58856,
+          "p90": 5.70508,
+          "mean": 4.9453
         },
         "control": {
-          "p10": -0.0538069,
-          "median": 0.110451,
-          "p90": 0.291614,
-          "mean": 0.121339
+          "p10": -0.0367745,
+          "median": 0.0838667,
+          "p90": 0.288371,
+          "mean": 0.106453
         }
       }
     },
@@ -211,40 +211,40 @@
       "gate": true,
       "rule": "raw and AR(1)-residual clustering above zero and above the paired control in at least 80 of 100, and gone when shuffled (below 0.03)",
       "pass": true,
-      "text": "Wild days bunched together more than in the fundamentalist room in 100 of 100 worlds. Autocorrelation of the size of daily moves: 0.21 for the crowd, 0.00 for the fundamentalists, 0.00 with the crowd's days shuffled. After removing what yesterday's move predicts, the crowd still has 0.17 (fundamentalists 0.00), higher in 100 of 100 worlds.",
+      "text": "Wild days bunched together more than in the fundamentalist room in 100 of 100 worlds. Autocorrelation of the size of daily moves: 0.21 for the crowd, 0.01 for the fundamentalists, 0.00 with the crowd's days shuffled. After removing what yesterday's move predicts, the crowd still has 0.18 (fundamentalists 0.00), higher in 100 of 100 worlds.",
       "stats": {
         "wins": 100,
         "residualWins": 100,
         "p": 7.88861e-31,
         "crowd": {
-          "p10": 0.146133,
-          "median": 0.209994,
-          "p90": 0.284855,
-          "mean": 0.214432
+          "p10": 0.155325,
+          "median": 0.207426,
+          "p90": 0.326455,
+          "mean": 0.227848
         },
         "control": {
-          "p10": -0.00819468,
-          "median": 0.00422481,
-          "p90": 0.018968,
-          "mean": 0.00510095
+          "p10": -0.0103532,
+          "median": 0.00564626,
+          "p90": 0.0244297,
+          "mean": 0.00695963
         },
         "shuffled": {
-          "p10": -0.0178358,
-          "median": -0.0025812,
-          "p90": 0.0151264,
-          "mean": -0.00220383
+          "p10": -0.0180013,
+          "median": -0.00157994,
+          "p90": 0.0137514,
+          "mean": -0.00143012
         },
         "residual": {
-          "p10": 0.121425,
-          "median": 0.173895,
-          "p90": 0.240967,
-          "mean": 0.184545
+          "p10": 0.130939,
+          "median": 0.178003,
+          "p90": 0.268256,
+          "mean": 0.189924
         },
         "residualControl": {
-          "p10": -0.0118007,
-          "median": 0.00248357,
-          "p90": 0.0178779,
-          "mean": 0.00299692
+          "p10": -0.0116982,
+          "median": 0.00456189,
+          "p90": 0.0221908,
+          "mean": 0.00505615
         },
         "zeroShare": {
           "p10": 0,
@@ -259,21 +259,21 @@
       "gate": true,
       "rule": "higher with herding than without in at least 80 of 100",
       "pass": true,
-      "text": "I stopped the traders listening to each other and changed nothing else. Excess kurtosis was higher with herding in 97 of 100 worlds (median 2.62 with, 0.91 without).",
+      "text": "I stopped the traders listening to each other and changed nothing else. Excess kurtosis was higher with herding in 99 of 100 worlds (median 2.59 with, 0.99 without).",
       "stats": {
-        "wins": 97,
-        "p": 1.31543e-25,
+        "wins": 99,
+        "p": 7.9675e-29,
         "herding": {
-          "p10": 1.6041,
-          "median": 2.62006,
-          "p90": 5.69556,
-          "mean": 4.25726
+          "p10": 1.60196,
+          "median": 2.58856,
+          "p90": 5.70508,
+          "mean": 4.9453
         },
         "none": {
-          "p10": 0.579828,
-          "median": 0.90772,
-          "p90": 1.46465,
-          "mean": 0.993608
+          "p10": 0.555067,
+          "median": 0.994812,
+          "p90": 1.49797,
+          "mean": 1.03638
         }
       }
     },
@@ -287,16 +287,16 @@
         "wins": 99,
         "p": 7.9675e-29,
         "herding": {
-          "p10": 0.146133,
-          "median": 0.209994,
-          "p90": 0.284855,
-          "mean": 0.214432
+          "p10": 0.155325,
+          "median": 0.207426,
+          "p90": 0.326455,
+          "mean": 0.227848
         },
         "none": {
-          "p10": 0.0655037,
-          "median": 0.0993347,
-          "p90": 0.13733,
-          "mean": 0.100076
+          "p10": 0.0615531,
+          "median": 0.1048,
+          "p90": 0.153095,
+          "mean": 0.10485
         }
       }
     },
@@ -305,12 +305,12 @@
       "gate": false,
       "rule": "more worlds with a fresh bubble when herding (sign test on differing pairs below 0.001), and most of those bubbles pop",
       "pass": true,
-      "text": "In the usual crowd, 14 of 100 worlds grew a bubble out of a calm market, and 11 of those later came back down. Without herding: none.",
+      "text": "In the usual crowd, 10 of 100 worlds grew a bubble out of a calm market, and 9 of those later came back down. Without herding: none.",
       "stats": {
-        "withHerding": 14,
-        "popped": 11,
+        "withHerding": 10,
+        "popped": 9,
         "without": 0,
-        "p": 0.0000610352
+        "p": 0.000976563
       }
     },
     {
@@ -318,14 +318,14 @@
       "gate": true,
       "rule": "more worlds with a bubble when herding (sign test below 0.001), the typical one formed by day 10",
       "pass": true,
-      "text": "With herding turned right up, the crowd picks a side early. Price went 30% over value in 47 of 100 worlds, typically by day 4, and in 45 of those it never fell back near value. Without herding: none. Price 30% under value: none.",
+      "text": "With herding turned right up, the crowd picks a side early. Price went 30% over value in 45 of 100 worlds, typically by day 4, and in 41 of those it never fell back near value. Without herding: none. Price 30% under value: none.",
       "stats": {
-        "withHerding": 47,
-        "stuck": 45,
+        "withHerding": 45,
+        "stuck": 41,
         "sunk": 0,
         "without": 0,
         "medianStartDay": 4,
-        "p": 7.10543e-15
+        "p": 2.84217e-14
       }
     },
     {
@@ -333,52 +333,52 @@
       "gate": false,
       "rule": "neither side wins 80% of pairs",
       "pass": true,
-      "text": "At 2x, traders carried some debt on 23.0% of trader-days and the limit trimmed 17.4% of buy orders, but forced sales were rare (1.4 per world on average). Tails were fatter with 2x than with no borrowing in 50 of 100 worlds (tied pairs: none). I found no sign that borrowing fattens them here.",
+      "text": "At 2x, traders carried some debt on 22.3% of trader-days and the limit trimmed 19.2% of buy orders, but forced sales were rare (1.9 per world on average). Tails were fatter with 2x than with no borrowing in 57 of 100 worlds (tied pairs: none). I found no sign that borrowing fattens them here.",
       "stats": {
-        "wins": 50,
-        "losses": 50,
+        "wins": 57,
+        "losses": 43,
         "ties": 0,
         "debtShare": {
-          "p10": 0.131885,
-          "median": 0.229946,
-          "p90": 0.350124,
-          "mean": 0.232226
+          "p10": 0.12844,
+          "median": 0.222846,
+          "p90": 0.368352,
+          "mean": 0.235033
         },
         "debtShareNoBorrowing": {
-          "p10": 0.0658241,
-          "median": 0.125859,
-          "p90": 0.213921,
-          "mean": 0.134598
+          "p10": 0.0587729,
+          "median": 0.133593,
+          "p90": 0.237691,
+          "mean": 0.140282
         },
         "bigDebtShare": {
-          "p10": 0.115115,
-          "median": 0.210637,
-          "p90": 0.328112,
-          "mean": 0.210499
+          "p10": 0.111733,
+          "median": 0.197476,
+          "p90": 0.340277,
+          "mean": 0.213121
         },
         "cutShare": {
-          "p10": 0.0853578,
-          "median": 0.17429,
-          "p90": 0.313812,
-          "mean": 0.192508
+          "p10": 0.0716179,
+          "median": 0.191856,
+          "p90": 0.333079,
+          "mean": 0.195282
         },
         "marginSales": {
           "p10": 0,
           "median": 0,
-          "p90": 2,
-          "mean": 1.4
+          "p90": 3,
+          "mean": 1.92
         },
         "with": {
-          "p10": 1.6041,
-          "median": 2.62006,
-          "p90": 5.69556,
-          "mean": 4.25726
+          "p10": 1.60196,
+          "median": 2.58856,
+          "p90": 5.70508,
+          "mean": 4.9453
         },
         "without": {
-          "p10": 1.42501,
-          "median": 2.62111,
-          "p90": 4.73723,
-          "mean": 2.99906
+          "p10": 1.5134,
+          "median": 2.57897,
+          "p90": 4.58972,
+          "mean": 2.95606
         }
       }
     },
@@ -387,45 +387,45 @@
       "gate": true,
       "rule": "more ruin without herding, at market price and at fundamental value, each in at least 80 of 100",
       "pass": true,
-      "text": "Without herding, the mania crowd went broke more often, in 100 of 100 worlds: 35.8% of traders on average against 0.2%. With everyone's shares counted at fundamental value instead of the market price, it is 35.9% against 4.9%. A herder changed sides 72.6 times a run without herding and 0.3 with it.",
+      "text": "Without herding, the mania crowd went broke more often, in 100 of 100 worlds: 35.8% of traders on average against 0.1%. With everyone's shares counted at fundamental value instead of the market price, it is 35.8% against 3.4%. A herder changed sides 71.9 times a run without herding and 0.4 with it.",
       "stats": {
         "wins": 100,
-        "winsAtValue": 100,
+        "winsAtValue": 98,
         "without": {
-          "p10": 0.26,
-          "median": 0.36,
-          "p90": 0.455,
-          "mean": 0.35835
+          "p10": 0.244,
+          "median": 0.365,
+          "p90": 0.4605,
+          "mean": 0.3576
         },
         "with": {
           "p10": 0,
           "median": 0,
           "p90": 0,
-          "mean": 0.0016
+          "mean": 0.00115
         },
         "withoutAtValue": {
-          "p10": 0.26,
-          "median": 0.3625,
-          "p90": 0.4555,
-          "mean": 0.35865
+          "p10": 0.244,
+          "median": 0.365,
+          "p90": 0.4605,
+          "mean": 0.3577
         },
         "withAtValue": {
           "p10": 0,
           "median": 0,
-          "p90": 0.22,
-          "mean": 0.0491
+          "p90": 0.205,
+          "mean": 0.03425
         },
         "flipsWithout": {
-          "p10": 65.8064,
-          "median": 72.25,
-          "p90": 79.4873,
-          "mean": 72.6091
+          "p10": 64.5455,
+          "median": 72.2273,
+          "p90": 79.6282,
+          "mean": 71.8726
         },
         "flipsWith": {
-          "p10": 0.162727,
-          "median": 0.272727,
-          "p90": 0.591818,
-          "mean": 0.346364
+          "p10": 0.180909,
+          "median": 0.309091,
+          "p90": 0.550909,
+          "mean": 0.407818
         }
       }
     },
@@ -434,14 +434,14 @@
       "gate": false,
       "rule": "Kelly finishes richer than overconfident fundamentalists in at least 80 of 100",
       "pass": false,
-      "text": "The fairest match is against overconfident fundamentalists, who read the same kind of signal. Kelly traders gone broke: none of 5000. Overconfident fundamentalists gone broke: none of 2356. The typical Kelly trader ended richer in 79 of 100 worlds (1.44x its starting money against 1.32x).",
+      "text": "The fairest match is against overconfident fundamentalists, who read the same kind of signal. Kelly traders gone broke: none of 5000. Overconfident fundamentalists gone broke: none of 2349. The typical Kelly trader ended richer in 74 of 100 worlds (1.48x its starting money against 1.37x).",
       "stats": {
-        "wins": 79,
-        "p": 2.16868e-9,
+        "wins": 74,
+        "p": 8.33681e-7,
         "kellyRuin": 0,
         "ruin": 0,
-        "kellyWealth": 1.4396,
-        "wealth": 1.32375
+        "kellyWealth": 1.47868,
+        "wealth": 1.37088
       }
     },
     {
@@ -449,14 +449,14 @@
       "gate": true,
       "rule": "lower ruin rate than all overconfident traders, and higher median wealth in at least 80 of 100",
       "pass": true,
-      "text": "Against overconfident traders of every style: 275 of 8781 went broke (3.1%), and Kelly ended richer in 100 of 100 worlds (1.44x against 0.94x).",
+      "text": "Against overconfident traders of every style: 367 of 8770 went broke (4.2%), and Kelly ended richer in 100 of 100 worlds (1.48x against 0.96x).",
       "stats": {
         "wins": 100,
         "p": 7.88861e-31,
         "kellyRuin": 0,
-        "overRuin": 0.0313176,
-        "kellyWealth": 1.4396,
-        "overWealth": 0.935407
+        "overRuin": 0.0418472,
+        "kellyWealth": 1.47868,
+        "overWealth": 0.963545
       }
     },
     {
@@ -464,25 +464,25 @@
       "gate": false,
       "rule": "measurement only",
       "pass": true,
-      "text": "The formula aims at half the textbook amount, but in 56.9% of Kelly decisions it said to hold nothing (nobody can short), and in 0.2% it hit the borrowing limit. The market maker, on the other side of every trade, finished the typical duel down by 1.6% of all the traders' starting money.",
+      "text": "The formula aims at half the textbook amount, but in 59.0% of Kelly decisions it said to hold nothing (nobody can short), and in 0.2% it hit the borrowing limit. The market maker, on the other side of every trade, finished the typical duel down by 1.6% of all the traders' starting money.",
       "stats": {
         "atZero": {
-          "p10": 0.513835,
-          "median": 0.561432,
-          "p90": 0.636218,
-          "mean": 0.569022
+          "p10": 0.518939,
+          "median": 0.591042,
+          "p90": 0.659977,
+          "mean": 0.589513
         },
         "atCap": {
-          "p10": 0.000958637,
-          "median": 0.00235006,
-          "p90": 0.00372547,
-          "mean": 0.00230943
+          "p10": 0.00105796,
+          "median": 0.00228955,
+          "p90": 0.00376725,
+          "mean": 0.00242141
         },
         "makerPnl": {
-          "p10": -0.0524141,
-          "median": -0.015684,
-          "p90": 0.000390522,
-          "mean": -0.0223579
+          "p10": -0.0719028,
+          "median": -0.0162549,
+          "p90": 0.00256056,
+          "mean": -0.0233285
         },
         "writeOff": {
           "p10": 0,
@@ -497,25 +497,25 @@
       "gate": true,
       "rule": "returns are clearly correlated day to day (above 0.1 in the usual crowd, below -0.1 in the duel)",
       "pass": true,
-      "text": "One day's move and the next are correlated: 0.31 in the usual crowd and -0.52 in the Kelly duel. Real markets sit near zero, so tomorrow's direction is much easier to guess here.",
+      "text": "One day's move and the next are correlated: 0.33 in the usual crowd and -0.50 in the Kelly duel. Real markets sit near zero, so tomorrow's direction is much easier to guess here.",
       "stats": {
         "crowd": {
-          "p10": 0.232001,
-          "median": 0.313609,
-          "p90": 0.38417,
-          "mean": 0.313419
+          "p10": 0.264428,
+          "median": 0.332262,
+          "p90": 0.410065,
+          "mean": 0.336176
         },
         "blowup": {
-          "p10": -0.576479,
-          "median": -0.516313,
-          "p90": -0.425735,
-          "mean": -0.505444
+          "p10": -0.577783,
+          "median": -0.496123,
+          "p90": -0.382306,
+          "mean": -0.488412
         },
         "mania": {
-          "p10": 0.127434,
-          "median": 0.537391,
-          "p90": 0.724088,
-          "mean": 0.483004
+          "p10": 0.206789,
+          "median": 0.505972,
+          "p90": 0.641249,
+          "mean": 0.475824
         }
       }
     },
@@ -524,12 +524,12 @@
       "gate": false,
       "rule": "outcomes of the rules as first written",
       "pass": true,
-      "text": "Rules I first wrote and later changed, run on these seeds anyway. \"At least 20 more mania worlds bubble with herding than without\": the gap was 47, so it held. \"Kelly beats overconfident fundamentalists in fewer than 80 worlds\": it was 79, so it held. \"At least 90% of mania bubbles never pop\": 45 of 47 did not, so it held.",
+      "text": "Rules I first wrote and later changed, run on these seeds anyway. \"At least 20 more mania worlds bubble with herding than without\": the gap was 45, so it held. \"Kelly beats overconfident fundamentalists in fewer than 80 worlds\": it was 74, so it held. \"At least 90% of mania bubbles never pop\": 41 of 45 did not, so it held.",
       "stats": {
-        "gap": 47,
-        "kellyWins": 79,
-        "stuck": 45,
-        "bubbled": 47,
+        "gap": 45,
+        "kellyWins": 74,
+        "stuck": 41,
+        "bubbled": 45,
         "gapRule": true,
         "catchRule": true,
         "stuckRule": true

@@ -5,8 +5,9 @@ import { DEFAULTS, PRESETS } from './settings.js';
 import { ALL_TYPES } from './traders.js';
 import * as S from './stats.js';
 
-// Parameters were tuned looking only at the tuning seeds.
-export const SEEDS = { tuning: [1, 100], firstLook: [1001, 1100], claims: [1001, 1100] };
+// Parameters were tuned looking only at the tuning seeds. The claim rules were
+// adjusted after a first look, then frozen before the claim seeds were run.
+export const SEEDS = { tuning: [1, 100], firstLook: [1001, 1100], claims: [2001, 2100] };
 export const PASS_WINS = 80; // out of 100 paired worlds
 export const OVERCONFIDENT = 0.65;
 

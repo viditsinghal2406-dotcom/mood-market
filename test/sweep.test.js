@@ -10,6 +10,8 @@ describe('sweep', () => {
     expect(a[1] - a[0] + 1).toBeGreaterThanOrEqual(100);
     expect(b[1] - b[0] + 1).toBeGreaterThanOrEqual(100);
     expect(b[0]).toBeGreaterThan(a[1]);
+    // Shipped numbers come from seeds nobody had looked at while writing rules.
+    expect(b[0]).toBeGreaterThan(SEEDS.firstLook[1]);
     expect(PASS_WINS).toBe(80);
   });
   it('counts strict paired wins only', () => {
