@@ -107,3 +107,8 @@ footer { border-top: 1px solid var(--ink); font: 0.75rem var(--mono); color: var
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+@media (max-height: 560px) {
+  h1 { font-size: clamp(2.4rem, 14svh, 4.5rem); }
+  #price-chart { height: max(180px, 70svh); }
+  #crowd { height: max(240px, 90svh); }
+}
