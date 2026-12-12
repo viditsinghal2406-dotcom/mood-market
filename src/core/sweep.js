@@ -33,7 +33,25 @@ function survivors(m, traders) {
   };
 }
 
+export const CALM_RATIO = 1.15;
+
+// A bubble that grows out of a calm market after the settling-in days, and
+// whether the price ever came back down afterwards.
+export function freshBubble(ratio, from = PARAMS.burnIn) {
+  let calm = false, fresh = false, popped = false;
+  ratio.forEach((r, t) => {
+    if (r < CALM_RATIO) { calm = true; if (fresh) popped = true; }
+    if (r > S.BUBBLE_RATIO) {
+      if (calm && t >= from) fresh = true;
+      calm = false;
+    }
+  });
+  return { fresh, popped };
+}
+
 export function summariseWorld(m) {
+  const ratio = m.history.price.map((p, i) => p / m.history.fund[i]);
+  const firstBubble = ratio.findIndex(r => r > S.BUBBLE_RATIO);
   const r = returns(m);
   const price = m.history.price.slice(m.params.burnIn);
   const fund = m.history.fund.slice(m.params.burnIn);
@@ -51,6 +69,8 @@ export function summariseWorld(m) {
   const kelly = m.traders.filter(t => t.type === 'kelly');
   const over = m.traders.filter(t => t.type !== 'kelly' && t.overconfidence >= OVERCONFIDENT);
   return {
+    ...freshBubble(ratio),
+    firstBubble,
     gap: S.mean(logGap.map(Math.abs)),
     lean: S.mean(logGap),
     peak: Math.exp(Math.max(...logGap)),
@@ -58,6 +78,7 @@ export function summariseWorld(m) {
     crashShare: share('crash'),
     kurtosis: S.excessKurtosis(r),
     absAcf: S.absAutocorr(r),
+    returnAcf: S.autocorr(r, 1), // near zero in real markets
     shuffledKurtosis: S.excessKurtosis(shuffled),
     shuffledAcf: S.absAutocorr(shuffled),
     zeroShare: r.filter(x => x === 0).length / r.length,
@@ -137,16 +158,31 @@ export function buildClaims(rows) {
   herding('herdTails', 'kurtosis', 'excess kurtosis');
   herding('herdClustering', 'absAcf', 'volatility clustering');
 
-  const bubbled = world => rows.map(r => r[world].peak > S.BUBBLE_RATIO);
-  const on = bubbled('mania'), off = bubbled('maniaNoHerding');
-  const onlyOn = on.filter((x, i) => x && !off[i]).length;
-  const onlyOff = off.filter((x, i) => x && !on[i]).length;
   const count = xs => xs.filter(Boolean).length;
-  const bubbleP = signTestP(onlyOn, onlyOn + onlyOff);
-  add('bubbles', `at least ${n / 5} more worlds with a bubble when herding, sign test on the differing pairs below 0.001`,
-    count(on) - count(off) >= n / 5 && bubbleP < 0.001,
-    `In the herd-mania crowd, ${of(count(on))} grew a bubble at some point. With the very same traders ignoring each other, ${count(off)} did.`,
-    { withHerding: count(on), without: count(off), p: bubbleP, peak: spread('mania', 'peak'), peakNone: spread('maniaNoHerding', 'peak') });
+  // Worlds where only one side of the pair bubbled, tested as coin flips.
+  const paired = (on, off) => {
+    const onlyOn = on.filter((x, i) => x && !off[i]).length;
+    const onlyOff = off.filter((x, i) => x && !on[i]).length;
+    return signTestP(onlyOn, onlyOn + onlyOff);
+  };
+
+  const fresh = col('crowd', 'fresh'), freshNone = col('crowdNoHerding', 'fresh');
+  const came = count(rows.map(r => r.crowd.fresh && r.crowd.popped));
+  const freshP = paired(fresh, freshNone);
+  add('bubbles', 'more worlds with a fresh bubble when herding, sign test on the differing pairs below 0.001, and most of them pop',
+    freshP < 0.001 && came > count(fresh) / 2,
+    `In the usual crowd, ${of(count(fresh))} grew a bubble out of a calm market, and ${came} of those came back down. With the same traders ignoring each other, the number was ${count(freshNone)}.`,
+    { withHerding: count(fresh), popped: came, without: count(freshNone), p: freshP });
+
+  const high = world => rows.map(r => r[world].peak > S.BUBBLE_RATIO);
+  const on = high('mania'), off = high('maniaNoHerding');
+  const starts = rows.filter(r => r.mania.peak > S.BUBBLE_RATIO).map(r => r.mania.firstBubble);
+  const stuck = count(rows.map(r => r.mania.peak > S.BUBBLE_RATIO && !r.mania.popped));
+  const maniaP = paired(on, off);
+  add('mania', 'more worlds with a bubble when herding (sign test below 0.001), typically formed by day 10 and never popping',
+    maniaP < 0.001 && S.median(starts) <= 10 && stuck >= 0.9 * count(on),
+    `Turn herding right up and something else happens: the crowd picks a side in the first days. In ${of(count(on))} it picked buy, and price was 30% over value by day ${S.median(starts)} or so. ${stuck} of those never came back down. With nobody listening: ${count(off)}.`,
+    { withHerding: count(on), stuck, without: count(off), medianStartDay: S.median(starts), p: maniaP });
 
   const lev = winCount(col('crowd', 'kurtosis'), col('crowdNoLeverage', 'kurtosis'));
   add('leverage', 'neither side wins 80% of pairs', lev < need && n - lev < need,
@@ -172,6 +208,12 @@ export function buildClaims(rows) {
     vsValue < need && rate('overValue') < 0.01,
     `Now the catch. Overconfident fundamentalists, who bet on the same kind of signal as Kelly, went broke ${pct(rate('overValue'))} of the time, and Kelly finished ahead of them in ${of(vsValue)}, short of the ${need} I ask for. So the blow-ups come from what people trade on as much as from how big they bet.`,
     { wins: vsValue, ruin: rate('overValue'), wealth: S.median(wealth('overValue')) });
+
+  const usual = med('crowd', 'returnAcf'), duel = med('blowup', 'returnAcf');
+  add('predictable', 'returns are clearly correlated day to day (above 0.1 in the usual crowd, below -0.1 in the duel)',
+    usual > 0.1 && duel < -0.1,
+    `Where this is unlike a real market: tomorrow's direction is partly guessable. The correlation between one day's move and the next is ${two(usual)} in the usual crowd and ${two(duel)} in the Kelly duel. Real markets sit near zero.`,
+    { crowd: spread('crowd', 'returnAcf'), blowup: spread('blowup', 'returnAcf'), mania: spread('mania', 'returnAcf') });
 
   return claims;
 }

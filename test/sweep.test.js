@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { measure, winCount, signTestP, worldsForSeed, buildClaims, SEEDS, PASS_WINS } from '../src/core/sweep.js';
+import { measure, winCount, signTestP, worldsForSeed, buildClaims, freshBubble, SEEDS, PASS_WINS } from '../src/core/sweep.js';
 import { DEFAULTS, PRESETS } from '../src/core/settings.js';
 
 describe('sweep', () => {
@@ -44,5 +44,14 @@ describe('claims', () => {
       expect(c.rule.length).toBeGreaterThan(5);
       expect(c.text).not.toMatch(/NaN|undefined|Infinity/);
     }
+  });
+});
+
+describe('freshBubble', () => {
+  it('needs calm before it, and notices the pop', () => {
+    expect(freshBubble([1, 1.2, 1.4, 1.35], 0)).toEqual({ fresh: true, popped: false });
+    expect(freshBubble([1, 1.4, 1.1], 0)).toEqual({ fresh: true, popped: true });
+    expect(freshBubble([1.4, 1.2, 1.4], 0)).toEqual({ fresh: false, popped: false });
+    expect(freshBubble([1, 1.4, 1.4, 1.4], 3)).toEqual({ fresh: false, popped: false });
   });
 });

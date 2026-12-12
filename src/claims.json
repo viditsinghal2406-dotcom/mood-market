@@ -267,23 +267,27 @@
     },
     {
       "id": "bubbles",
-      "rule": "at least 20 more worlds with a bubble when herding, sign test on the differing pairs below 0.001",
+      "rule": "more worlds with a fresh bubble when herding, sign test on the differing pairs below 0.001, and most of them pop",
       "pass": true,
-      "text": "In the herd-mania crowd, 47 of 100 worlds grew a bubble at some point. With the very same traders ignoring each other, 0 did.",
+      "text": "In the usual crowd, 14 of 100 worlds grew a bubble out of a calm market, and 11 of those came back down. With the same traders ignoring each other, the number was 0.",
+      "stats": {
+        "withHerding": 14,
+        "popped": 11,
+        "without": 0,
+        "p": 0.0000610352
+      }
+    },
+    {
+      "id": "mania",
+      "rule": "more worlds with a bubble when herding (sign test below 0.001), typically formed by day 10 and never popping",
+      "pass": true,
+      "text": "Turn herding right up and something else happens: the crowd picks a side in the first days. In 47 of 100 worlds it picked buy, and price was 30% over value by day 4 or so. 47 of those never came back down. With nobody listening: 0.",
       "stats": {
         "withHerding": 47,
+        "stuck": 47,
         "without": 0,
-        "p": 7.10543e-15,
-        "peak": {
-          "p10": 1.02021,
-          "median": 1.0487,
-          "p90": 1.86653
-        },
-        "peakNone": {
-          "p10": 1.11911,
-          "median": 1.13488,
-          "p90": 1.15751
-        }
+        "medianStartDay": 4,
+        "p": 7.10543e-15
       }
     },
     {
@@ -347,6 +351,29 @@
         "wins": 79,
         "ruin": 0,
         "wealth": 1.32375
+      }
+    },
+    {
+      "id": "predictable",
+      "rule": "returns are clearly correlated day to day (above 0.1 in the usual crowd, below -0.1 in the duel)",
+      "pass": true,
+      "text": "Where this is unlike a real market: tomorrow's direction is partly guessable. The correlation between one day's move and the next is 0.31 in the usual crowd and -0.52 in the Kelly duel. Real markets sit near zero.",
+      "stats": {
+        "crowd": {
+          "p10": 0.232001,
+          "median": 0.313609,
+          "p90": 0.38417
+        },
+        "blowup": {
+          "p10": -0.576479,
+          "median": -0.516313,
+          "p90": -0.425735
+        },
+        "mania": {
+          "p10": 0.127434,
+          "median": 0.537391,
+          "p90": 0.724088
+        }
       }
     }
   ]

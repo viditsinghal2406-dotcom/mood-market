@@ -25,3 +25,10 @@ describe('makeTraders', () => {
         expect(t[k] >= 0 && t[k] <= 1).toBe(true);
   });
 });
+
+describe('herding slider at zero', () => {
+  it('means nobody listens to anybody', () => {
+    const traders = makeTraders({ ...DEFAULTS, herding: 0 }, 200, makeRng(5, 'traders'));
+    expect(traders.every(t => t.herding === 0)).toBe(true);
+  });
+});

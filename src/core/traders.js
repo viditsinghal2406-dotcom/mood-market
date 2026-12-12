@@ -24,7 +24,11 @@ function seats(mix, n, rng) {
 
 export function makeTraders(settings, n, rng) {
   return seats(settings, n, rng).map(seat => {
-    const trait = name => clamp(settings[name] / 100 + (rng.next() - 0.5) * 0.6);
+    const trait = name => {
+      const spread = (rng.next() - 0.5) * 0.6;
+      // At zero the herding slider means it: nobody listens at all.
+      return name === 'herding' && settings.herding === 0 ? 0 : clamp(settings[name] / 100 + spread);
+    };
     const t = {
       risk: trait('risk'),
       herding: trait('herding'),
