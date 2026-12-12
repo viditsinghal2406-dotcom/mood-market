@@ -113,7 +113,7 @@ export function buildClaims(rows) {
   const gaps = col('control', 'gap');
   add('sane', 'mean |log price - log value| below 0.05 in every world', Math.max(...gaps) < 0.05,
     `With only fundamentalists trading, price sat about ${pct(med('control', 'gap'))} away from value in the typical world. The worst of ${n} worlds averaged ${pct(Math.max(...gaps))}.`,
-    { gap: spread('control', 'gap'), worst: Math.max(...gaps), lean: spread('control', 'lean') });
+    { gap: spread('control', 'gap'), worst: Math.max(...gaps), lean: spread('control', 'lean'), crowdLean: spread('crowd', 'lean') });
 
   const beatsControl = key => col('crowd', key).filter((x, i) => x > 0 && x > rows[i].control[key]).length;
   const tails = beatsControl('kurtosis');
@@ -170,7 +170,7 @@ export function buildClaims(rows) {
   const vsValue = winCount(wealth('kelly'), wealth('overValue'));
   add('kellyCaveat', `Kelly does not beat overconfident fundamentalists in ${need} of ${n}, and they rarely go broke (below 1%)`,
     vsValue < need && rate('overValue') < 0.01,
-    `Now the catch. Overconfident fundamentalists, who bet on the same kind of signal as Kelly, went broke ${pct(rate('overValue'))} of the time, and Kelly beat them in only ${of(vsValue)}. So the blow-ups come from what people trade on as much as from how big they bet.`,
+    `Now the catch. Overconfident fundamentalists, who bet on the same kind of signal as Kelly, went broke ${pct(rate('overValue'))} of the time, and Kelly finished ahead of them in ${of(vsValue)}, short of the ${need} I ask for. So the blow-ups come from what people trade on as much as from how big they bet.`,
     { wins: vsValue, ruin: rate('overValue'), wealth: S.median(wealth('overValue')) });
 
   return claims;

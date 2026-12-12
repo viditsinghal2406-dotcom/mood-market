@@ -1,0 +1,353 @@
+{
+  "claimSeeds": [
+    1001,
+    1100
+  ],
+  "tuningSeeds": [
+    1,
+    100
+  ],
+  "params": {
+    "traders": 200,
+    "burnIn": 200,
+    "steps": 1700,
+    "sigmaF": 0.008,
+    "lambda": 2,
+    "breaker": 0.15,
+    "degree": 6,
+    "rewire": 0.1,
+    "value": 0.7,
+    "trend": 0.4,
+    "herd": 0.4,
+    "coupling": 3,
+    "chase": 0.03,
+    "sway": 0.3,
+    "doubt": 1.5,
+    "noise": 0.02,
+    "estimateNoise": 0.02,
+    "maintenance": 0.25,
+    "ruin": 0.1,
+    "kellyFraction": 0.5,
+    "kellyHorizon": 20
+  },
+  "worlds": {
+    "control": {
+      "settings": {
+        "seed": 1929,
+        "value": 100,
+        "trend": 0,
+        "herd": 0,
+        "noise": 0,
+        "kelly": 0,
+        "risk": 50,
+        "herding": 50,
+        "overconfidence": 50,
+        "lossAversion": 50,
+        "patience": 50,
+        "leverage": 2
+      }
+    },
+    "crowd": {
+      "settings": {
+        "seed": 1929,
+        "value": 30,
+        "trend": 20,
+        "herd": 30,
+        "noise": 20,
+        "kelly": 0,
+        "risk": 50,
+        "herding": 50,
+        "overconfidence": 50,
+        "lossAversion": 50,
+        "patience": 50,
+        "leverage": 2
+      }
+    },
+    "crowdNoHerding": {
+      "settings": {
+        "seed": 1929,
+        "value": 30,
+        "trend": 20,
+        "herd": 30,
+        "noise": 20,
+        "kelly": 0,
+        "risk": 50,
+        "herding": 50,
+        "overconfidence": 50,
+        "lossAversion": 50,
+        "patience": 50,
+        "leverage": 2
+      },
+      "overrides": {
+        "coupling": 0
+      }
+    },
+    "crowdNoLeverage": {
+      "settings": {
+        "seed": 1929,
+        "value": 30,
+        "trend": 20,
+        "herd": 30,
+        "noise": 20,
+        "kelly": 0,
+        "risk": 50,
+        "herding": 50,
+        "overconfidence": 50,
+        "lossAversion": 50,
+        "patience": 50,
+        "leverage": 1
+      }
+    },
+    "mania": {
+      "settings": {
+        "seed": 1929,
+        "value": 15,
+        "trend": 20,
+        "herd": 55,
+        "noise": 10,
+        "kelly": 0,
+        "risk": 50,
+        "herding": 90,
+        "overconfidence": 50,
+        "lossAversion": 50,
+        "patience": 50,
+        "leverage": 2
+      }
+    },
+    "maniaNoHerding": {
+      "settings": {
+        "seed": 1929,
+        "value": 15,
+        "trend": 20,
+        "herd": 55,
+        "noise": 10,
+        "kelly": 0,
+        "risk": 50,
+        "herding": 90,
+        "overconfidence": 50,
+        "lossAversion": 50,
+        "patience": 50,
+        "leverage": 2
+      },
+      "overrides": {
+        "coupling": 0
+      }
+    },
+    "blowup": {
+      "settings": {
+        "seed": 1929,
+        "value": 20,
+        "trend": 20,
+        "herd": 20,
+        "noise": 15,
+        "kelly": 25,
+        "risk": 80,
+        "herding": 50,
+        "overconfidence": 70,
+        "lossAversion": 50,
+        "patience": 50,
+        "leverage": 3
+      }
+    }
+  },
+  "claims": [
+    {
+      "id": "sane",
+      "rule": "mean |log price - log value| below 0.05 in every world",
+      "pass": true,
+      "text": "With only fundamentalists trading, price sat about 0.3% away from value in the typical world. The worst of 100 worlds averaged 0.8%.",
+      "stats": {
+        "gap": {
+          "p10": 0.00238429,
+          "median": 0.00294767,
+          "p90": 0.00453313
+        },
+        "worst": 0.00793927,
+        "lean": {
+          "p10": 0.00132169,
+          "median": 0.00243871,
+          "p90": 0.0044609
+        },
+        "crowdLean": {
+          "p10": 0.00288986,
+          "median": 0.0130446,
+          "p90": 0.0466019
+        }
+      }
+    },
+    {
+      "id": "fatTails",
+      "rule": "above zero and above its paired control in at least 80 of 100",
+      "pass": true,
+      "text": "The usual crowd had fatter tails than a room of fundamentalists hearing the same news in 100 of 100 worlds (median excess kurtosis 2.62 against 0.11).",
+      "stats": {
+        "wins": 100,
+        "p": 7.88861e-31,
+        "crowd": {
+          "p10": 1.6041,
+          "median": 2.62006,
+          "p90": 5.69556
+        },
+        "control": {
+          "p10": -0.0538069,
+          "median": 0.110451,
+          "p90": 0.291614
+        }
+      }
+    },
+    {
+      "id": "clustering",
+      "rule": "above zero and above its paired control in at least 80 of 100, and gone when shuffled (below 0.03)",
+      "pass": true,
+      "text": "Wild days bunched together more than in the fundamentalist room in 100 of 100 worlds. Autocorrelation of absolute returns: 0.21 for the crowd, 0.00 for the fundamentalists, -0.00 once I shuffle the order of the crowd's own returns.",
+      "stats": {
+        "wins": 100,
+        "p": 7.88861e-31,
+        "crowd": {
+          "p10": 0.146133,
+          "median": 0.209994,
+          "p90": 0.284855
+        },
+        "control": {
+          "p10": -0.00819468,
+          "median": 0.00422481,
+          "p90": 0.018968
+        },
+        "shuffled": {
+          "p10": -0.0178358,
+          "median": -0.0025812,
+          "p90": 0.0151264
+        },
+        "zeroShare": {
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "id": "herdTails",
+      "rule": "higher with herding than without in at least 80 of 100",
+      "pass": true,
+      "text": "Same traders, same news, neighbours ignored: excess kurtosis was higher with herding in 97 of 100 worlds (median 2.62 with, 0.91 without).",
+      "stats": {
+        "wins": 97,
+        "p": 1.31543e-25,
+        "herding": {
+          "p10": 1.6041,
+          "median": 2.62006,
+          "p90": 5.69556
+        },
+        "none": {
+          "p10": 0.579828,
+          "median": 0.90772,
+          "p90": 1.46465
+        }
+      }
+    },
+    {
+      "id": "herdClustering",
+      "rule": "higher with herding than without in at least 80 of 100",
+      "pass": true,
+      "text": "Same traders, same news, neighbours ignored: volatility clustering was higher with herding in 99 of 100 worlds (median 0.21 with, 0.10 without).",
+      "stats": {
+        "wins": 99,
+        "p": 7.9675e-29,
+        "herding": {
+          "p10": 0.146133,
+          "median": 0.209994,
+          "p90": 0.284855
+        },
+        "none": {
+          "p10": 0.0655037,
+          "median": 0.0993347,
+          "p90": 0.13733
+        }
+      }
+    },
+    {
+      "id": "bubbles",
+      "rule": "at least 20 more worlds with a bubble when herding, sign test on the differing pairs below 0.001",
+      "pass": true,
+      "text": "In the herd-mania crowd, 47 of 100 worlds grew a bubble at some point. With the very same traders ignoring each other, 0 did.",
+      "stats": {
+        "withHerding": 47,
+        "without": 0,
+        "p": 7.10543e-15,
+        "peak": {
+          "p10": 1.02021,
+          "median": 1.0487,
+          "p90": 1.86653
+        },
+        "peakNone": {
+          "p10": 1.11911,
+          "median": 1.13488,
+          "p90": 1.15751
+        }
+      }
+    },
+    {
+      "id": "leverage",
+      "rule": "neither side wins 80% of pairs",
+      "pass": true,
+      "text": "Borrowing is not what does it. Tails were fatter with 2x leverage than with none in 50 of 100 worlds, which is close to a coin toss.",
+      "stats": {
+        "wins": 50,
+        "with": {
+          "p10": 1.6041,
+          "median": 2.62006,
+          "p90": 5.69556
+        },
+        "without": {
+          "p10": 1.42501,
+          "median": 2.62111,
+          "p90": 4.73723
+        }
+      }
+    },
+    {
+      "id": "gossipRuin",
+      "rule": "more ruin without herding in at least 80 of 100",
+      "pass": true,
+      "text": "The surprise: without gossip the herd-mania crowd went broke far more often (median 36.0% of traders, against 0.0% with it).",
+      "stats": {
+        "wins": 100,
+        "without": {
+          "p10": 0.26,
+          "median": 0.36,
+          "p90": 0.455
+        },
+        "with": {
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "id": "kelly",
+      "rule": "lower ruin rate, and higher median wealth in at least 80 of 100",
+      "pass": true,
+      "text": "Kelly traders went broke 0.0% of the time and overconfident ones 3.1%. The typical Kelly trader finished ahead of the typical overconfident one in 100 of 100 worlds (1.44x its starting money against 0.94x).",
+      "stats": {
+        "wins": 100,
+        "p": 7.88861e-31,
+        "kellyRuin": 0,
+        "overRuin": 0.0313176,
+        "kellyWealth": 1.4396,
+        "overWealth": 0.935407
+      }
+    },
+    {
+      "id": "kellyCaveat",
+      "rule": "Kelly does not beat overconfident fundamentalists in 80 of 100, and they rarely go broke (below 1%)",
+      "pass": true,
+      "text": "Now the catch. Overconfident fundamentalists, who bet on the same kind of signal as Kelly, went broke 0.0% of the time, and Kelly finished ahead of them in 79 of 100 worlds, short of the 80 I ask for. So the blow-ups come from what people trade on as much as from how big they bet.",
+      "stats": {
+        "wins": 79,
+        "ruin": 0,
+        "wealth": 1.32375
+      }
+    }
+  ]
+}
