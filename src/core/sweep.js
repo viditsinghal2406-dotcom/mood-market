@@ -115,7 +115,8 @@ export function worldsForSeed(seed) {
 }
 
 // Each claim: the sentence the site prints, the rule it has to pass, and the
-// numbers behind it. The rules were written down before the claim seeds were run.
+// numbers behind it. The two bubble rules, the Kelly caveat and the return
+// correlation claim were added or reworded after a first look at the claim seeds.
 export function buildClaims(rows) {
   const n = rows.length;
   const need = Math.ceil((PASS_WINS / 100) * n);
