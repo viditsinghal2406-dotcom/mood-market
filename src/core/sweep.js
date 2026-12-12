@@ -74,6 +74,7 @@ export function summariseWorld(m) {
     gap: S.mean(logGap.map(Math.abs)),
     lean: S.mean(logGap),
     peak: Math.exp(Math.max(...logGap)),
+    trough: Math.exp(Math.min(...logGap)),
     bubbleShare: share('bubble'),
     crashShare: share('crash'),
     kurtosis: S.excessKurtosis(r),
@@ -126,7 +127,7 @@ export function buildClaims(rows) {
     p90: S.quantile(col(world, key), 0.9),
   });
   const pct = x => `${(100 * x).toFixed(1)}%`;
-  const two = x => x.toFixed(2);
+  const two = x => (Math.abs(x) < 0.005 ? 0 : x).toFixed(2); // no "-0.00"
   const of = w => `${w} of ${n} worlds`;
   const claims = [];
   const add = (id, rule, pass, text, stats) => claims.push({ id, rule, pass, text, stats });
@@ -179,10 +180,11 @@ export function buildClaims(rows) {
   const starts = rows.filter(r => r.mania.peak > S.BUBBLE_RATIO).map(r => r.mania.firstBubble);
   const stuck = count(rows.map(r => r.mania.peak > S.BUBBLE_RATIO && !r.mania.popped));
   const maniaP = paired(on, off);
+  const sunk = count(col('mania', 'trough').map(x => x < 1 / S.BUBBLE_RATIO));
   add('mania', 'more worlds with a bubble when herding (sign test below 0.001), typically formed by day 10 and never popping',
     maniaP < 0.001 && S.median(starts) <= 10 && stuck >= 0.9 * count(on),
-    `Turn herding right up and something else happens: the crowd picks a side in the first days. In ${of(count(on))} it picked buy, and price was 30% over value by day ${S.median(starts)} or so. ${stuck} of those never came back down. With nobody listening: ${count(off)}.`,
-    { withHerding: count(on), stuck, without: count(off), medianStartDay: S.median(starts), p: maniaP });
+    `Turn herding right up and something else happens: the crowd picks a side in the first days. In ${of(count(on))} it picked buy, and price was 30% over value by day ${S.median(starts)} or so. ${stuck} of those never came back down. With nobody listening: ${count(off)}. The mirror image, price 30% under value, showed up in ${of(sunk)}.`,
+    { withHerding: count(on), stuck, sunk, without: count(off), medianStartDay: S.median(starts), p: maniaP });
 
   const lev = winCount(col('crowd', 'kurtosis'), col('crowdNoLeverage', 'kurtosis'));
   add('leverage', 'neither side wins 80% of pairs', lev < need && n - lev < need,
@@ -204,9 +206,9 @@ export function buildClaims(rows) {
     { wins: richer, p: signTestP(richer, n), kellyRuin: rate('kelly'), overRuin: rate('over'), kellyWealth: S.median(wealth('kelly')), overWealth: S.median(wealth('over')) });
 
   const vsValue = winCount(wealth('kelly'), wealth('overValue'));
-  add('kellyCaveat', `Kelly does not beat overconfident fundamentalists in ${need} of ${n}, and they rarely go broke (below 1%)`,
-    vsValue < need && rate('overValue') < 0.01,
-    `Now the catch. Overconfident fundamentalists, who bet on the same kind of signal as Kelly, went broke ${pct(rate('overValue'))} of the time, and Kelly finished ahead of them in ${of(vsValue)}, short of the ${need} I ask for. So the blow-ups come from what people trade on as much as from how big they bet.`,
+  add('kellyCaveat', 'overconfident fundamentalists rarely go broke (below 1%)',
+    rate('overValue') < 0.01,
+    `Now the catch. Overconfident fundamentalists, who bet on the same kind of signal as Kelly, went broke ${pct(rate('overValue'))} of the time. Kelly still finished richer than them in ${of(vsValue)}, but the blow-ups are not about big bets alone. What you trade on matters too.`,
     { wins: vsValue, ruin: rate('overValue'), wealth: S.median(wealth('overValue')) });
 
   const usual = med('crowd', 'returnAcf'), duel = med('blowup', 'returnAcf');

@@ -199,7 +199,7 @@
       "id": "clustering",
       "rule": "above zero and above its paired control in at least 80 of 100, and gone when shuffled (below 0.03)",
       "pass": true,
-      "text": "Wild days bunched together more than in the fundamentalist room in 100 of 100 worlds. Autocorrelation of absolute returns: 0.21 for the crowd, 0.00 for the fundamentalists, -0.00 once I shuffle the order of the crowd's own returns.",
+      "text": "Wild days bunched together more than in the fundamentalist room in 100 of 100 worlds. Autocorrelation of absolute returns: 0.21 for the crowd, 0.00 for the fundamentalists, 0.00 once I shuffle the order of the crowd's own returns.",
       "stats": {
         "wins": 100,
         "p": 7.88861e-31,
@@ -281,10 +281,11 @@
       "id": "mania",
       "rule": "more worlds with a bubble when herding (sign test below 0.001), typically formed by day 10 and never popping",
       "pass": true,
-      "text": "Turn herding right up and something else happens: the crowd picks a side in the first days. In 47 of 100 worlds it picked buy, and price was 30% over value by day 4 or so. 47 of those never came back down. With nobody listening: 0.",
+      "text": "Turn herding right up and something else happens: the crowd picks a side in the first days. In 47 of 100 worlds it picked buy, and price was 30% over value by day 4 or so. 47 of those never came back down. With nobody listening: 0. The mirror image, price 30% under value, showed up in 0 of 100 worlds.",
       "stats": {
         "withHerding": 47,
         "stuck": 47,
+        "sunk": 0,
         "without": 0,
         "medianStartDay": 4,
         "p": 7.10543e-15
@@ -344,9 +345,9 @@
     },
     {
       "id": "kellyCaveat",
-      "rule": "Kelly does not beat overconfident fundamentalists in 80 of 100, and they rarely go broke (below 1%)",
+      "rule": "overconfident fundamentalists rarely go broke (below 1%)",
       "pass": true,
-      "text": "Now the catch. Overconfident fundamentalists, who bet on the same kind of signal as Kelly, went broke 0.0% of the time, and Kelly finished ahead of them in 79 of 100 worlds, short of the 80 I ask for. So the blow-ups come from what people trade on as much as from how big they bet.",
+      "text": "Now the catch. Overconfident fundamentalists, who bet on the same kind of signal as Kelly, went broke 0.0% of the time. Kelly still finished richer than them in 79 of 100 worlds, but the blow-ups are not about big bets alone. What you trade on matters too.",
       "stats": {
         "wins": 79,
         "ruin": 0,

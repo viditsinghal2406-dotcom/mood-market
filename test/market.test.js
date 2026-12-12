@@ -47,9 +47,19 @@ describe('market', () => {
       expect(gap(run({ ...DEFAULTS, ...PRESETS.sane.settings, seed }))).toBeLessThan(TRACKING_TOLERANCE);
   });
 
-  it('loses that stability when price impact times reaction is past 2', () => {
-    const wild = run({ ...DEFAULTS, ...PRESETS.sane.settings }, 60, { lambda: PARAMS.lambda * 6 });
-    expect(gap(wild, 20)).toBeGreaterThan(TRACKING_TOLERANCE);
+  it('loses that stability once price impact times reaction reaches 2', () => {
+    // The gap behaves like g' = (1 - lk) g + news, so lk is 1 minus the slope.
+    const probe = times => {
+      const m = run({ ...DEFAULTS, ...PRESETS.sane.settings }, 600, { lambda: PARAMS.lambda * times });
+      const g = m.history.price.slice(PARAMS.burnIn).map((p, i) => Math.log(p / m.history.fund[i + PARAMS.burnIn]));
+      const slope = g.slice(1).reduce((s, x, i) => s + x * g[i], 0) / g.slice(0, -1).reduce((s, x) => s + x * x, 0);
+      return { lk: 1 - slope, gap: gap(m) };
+    };
+    const below = probe(2), past = probe(3);
+    expect(below.lk).toBeLessThan(1.8);
+    expect(below.gap).toBeLessThan(0.01);
+    expect(past.lk).toBeGreaterThan(1.9);
+    expect(past.gap).toBeGreaterThan(TRACKING_TOLERANCE);
   });
 
   it('takes ruined traders off the floor for good', () => {
