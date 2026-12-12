@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mood Market: a stock market made of temperaments</title>
+  <meta name="description" content="Two hundred simulated traders with moods, one price. Watch herding, bubbles and ruin, and change who is in the room.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f1e9d6'/%3E%3Cpath d='M3 24 L10 18 L14 21 L20 8 L24 14 L29 11' fill='none' stroke='%231b1813' stroke-width='3'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="masthead">
+    <p class="dateline"><span>One price, two hundred tempers</span><span id="dateline-seed"></span></p>
+    <h1>Mood Market</h1>
+    <p class="standfirst">I wanted to know how much of a market's drama is news, and how much is people watching each other. So I built one small enough to take apart.</p>
+  </header>
+
+  <dl class="ticker" id="ticker">
+    <div><dt>Price</dt><dd id="t-price"></dd></div>
+    <div><dt>Value</dt><dd id="t-value"></dd></div>
+    <div><dt>Gap</dt><dd id="t-gap"></dd></div>
+    <div><dt>Day</dt><dd id="t-day"></dd></div>
+    <div><dt>Weather</dt><dd id="t-weather"></dd></div>
+    <div><dt>Broke</dt><dd id="t-broke"></dd></div>
+  </dl>
+
+  <nav class="controls" aria-label="Simulation controls">
+    <button id="play" class="primary">Play</button>
+    <button id="step">Step</button>
+    <button id="reset">Start over</button>
+    <label>Speed
+      <select id="speed">
+        <option value="3">slow</option>
+        <option value="12" selected>steady</option>
+        <option value="40">brisk</option>
+        <option value="150">frantic</option>
+      </select>
+    </label>
+    <label>Seed <input id="seed" type="number" min="0" max="4294967295" step="1" inputmode="numeric"></label>
+    <button id="new-seed">New seed</button>
+    <button id="share">Copy link</button>
+    <span id="shared" role="status"></span>
+  </nav>
+  <div class="presets" id="presets" role="group" aria-label="Ready-made crowds"></div>
+
+  <main>
+    <section class="front" id="front">
+      <div class="column">
+      <figure class="chart">
+        <h2>The tape</h2>
+        <canvas id="price-chart" role="img" aria-label="Price and fundamental value over the last 600 days"></canvas>
+        <p class="key"><span class="k-price">price</span> <span class="k-value">fundamental value</span> <span class="k-bubble">bubble</span> <span class="k-crash">crash</span></p>
+        <canvas id="vol-chart" role="img" aria-label="Size of each day's price move"></canvas>
+        <figcaption><b>Fundamental value</b> is what the thing is "really" worth: here, a random walk nobody sees exactly. A <b>bubble</b> is price more than 30% above it. A <b>crash</b> is price 20% below its peak of the last 100 days. The bars show how big each day's move was.</figcaption>
+      </figure>
+
+      <figure class="floor">
+        <h2>The floor</h2>
+        <canvas id="crowd" tabindex="0" aria-label="Two hundred traders. Click one, or use the arrow keys, to read about it."></canvas>
+        <p class="readout" id="readout" aria-live="polite">Tap a figure to meet them.</p>
+        <figcaption>Solid green figures are heavily in the market (greed). Hollow red ones have mostly sold (fear). Bigger means richer. Lines show who listens to whom: a <b>small-world network</b>, mostly neighbours with a few long-range friends. A line lights up when both ends hold the same opinion. A cross is someone who went broke.</figcaption>
+      </figure>
+      </div>
+
+      <div class="column side">
+      <aside class="sliders">
+        <h2>Who is in the room</h2>
+        <div id="mix"></div>
+        <h2>Temperament</h2>
+        <div id="traits"></div>
+        <p class="note">Moving anything restarts the same world with the new crowd.</p>
+      </aside>
+
+      <aside class="ledger">
+        <figure>
+          <h2>Who has the money</h2>
+          <canvas id="wealth" role="img" aria-label="How many traders have how much money"></canvas>
+          <canvas id="gini" role="img" aria-label="Gini coefficient over time"></canvas>
+          <figcaption><b>Gini</b> measures how unequal the pile is: 0 is everyone equal, 1 is one person owning it all.</figcaption>
+        </figure>
+        <figure>
+          <h2>Who survived</h2>
+          <table id="leaders"></table>
+          <figcaption><b>Broke</b> means down to a tenth of the starting money. They leave and do not come back.</figcaption>
+        </figure>
+      </aside>
+      </div>
+    </section>
+
+    <section class="many">
+      <h2>One world is an anecdote</h2>
+      <p>Everything above is a single history, and luck has a loud voice in it. This button runs your current crowd through 100 histories, starting at your seed, and reports the middle one. It takes a little while.</p>
+      <button id="sweep">Run 100 worlds</button>
+      <progress id="sweep-progress" max="100" value="0" hidden aria-label="Worlds finished"></progress>
+      <div id="sweep-result" aria-live="polite"></div>
+    </section>
+
+    <div class="stories">
+      <article>
+        <h2>Watching each other</h2>
+        <p><b>Herding</b> is taking your opinion from your neighbours instead of from the facts. Here each trader holds an opinion (buy or sell) and keeps it until something pushes hard enough the other way: the neighbours, the recent trend, or private doubt.</p>
+        <p data-claim="herdTails"></p>
+        <p><b>Excess kurtosis</b> counts how much more often huge days happen than a bell curve allows. Zero is a bell curve. Bigger means fatter tails.</p>
+        <p data-claim="bubbles"></p>
+        <p>So herding does not promise a bubble. It makes one possible.</p>
+        <p data-claim="mania"></p>
+        <p>A herd that already agrees has nobody left to change its mind. It never crashes as far the other way, because nobody here can sell what they do not own.</p>
+        <p class="pokes"><button data-preset="crowd" data-seed="33">A bubble that pops, around day 370 (seed 33, hand-picked)</button> <button data-preset="mania" data-seed="7">A stuck one (seed 7, hand-picked)</button> <button data-preset="alone" data-seed="7">Seed 7, no gossip</button></p>
+      </article>
+
+      <article>
+        <h2>The people who keep prices sane</h2>
+        <p>A <b>fundamentalist</b> buys what looks cheap against value and sells what looks dear. Put only them in the room and there is nothing left to argue about.</p>
+        <p data-claim="sane"></p>
+        <p>Crank up price impact times eagerness past 2 and they overshoot, each swing bigger than the last. There is no slider for that, but the test file checks it.</p>
+        <p class="pokes"><button data-preset="sane">Only fundamentalists</button></p>
+      </article>
+
+      <article>
+        <h2>Calm, calm, calm, chaos</h2>
+        <p><b>Volatility clustering</b> means wild days arrive in bunches. A noisy day says the next one will probably be noisy too. Real markets do this. Look at the bars under the tape.</p>
+        <p data-claim="clustering"></p>
+        <p data-claim="fatTails"></p>
+        <p data-claim="herdClustering"></p>
+        <p><b>Leverage</b> is buying with borrowed money. I assumed it was doing the damage.</p>
+        <p data-claim="leverage"></p>
+        <p class="pokes"><button data-preset="crowd">The usual crowd</button></p>
+      </article>
+
+      <article>
+        <h2>Betting your edge</h2>
+        <p><b>Kelly</b> traders size each bet by how good it looks and how shaky the market is; here they bet half the textbook amount. <b>Overconfident</b> ones trust their own guess too much and bet bigger for it. Both get the same borrowing limit and the same appetite for risk.</p>
+        <p data-claim="kelly"></p>
+        <p data-claim="kellyCaveat"></p>
+        <p>One more reason for caution: in this crowd big bets overshoot and snap back the next day, so the tape saws. A patient value bettor likes that sort of market.</p>
+        <p class="pokes"><button data-preset="blowup">Run the duel</button></p>
+      </article>
+
+      <article>
+        <h2>Something I did not expect</h2>
+        <p data-claim="gossipRuin"></p>
+        <p>My guess: with no herd to hold them, everyone still reads the same price trend, keeps changing their mind, and keeps buying high and selling low together. A settled herd trades less. That is a guess. I have not isolated it.</p>
+        <p class="pokes"><button data-preset="alone">Herd mania, no gossip</button></p>
+      </article>
+
+      <article>
+        <h2>How the machine works</h2>
+        <p>Each day value takes a small random step. Each trader who bothers to act mixes four urges: cheapness (<b>value</b>), the recent trend (<b>momentum</b>), the neighbours (<b>herd</b>) and pure whim (<b>noise</b>). Their label is just the biggest one.</p>
+        <p>There is no order book. A <b>market maker</b>, who takes the other side of every trade, moves the price by how lopsided the day was. No single day may move more than about 15%, like an exchange's circuit breaker. Everyone trades at the middle of the move.</p>
+        <p>Money is counted in whole cents and shares in millionths, so neither appears or vanishes. Paper wealth can, because the price moves.</p>
+        <p>Limits: nobody can sell short, the lender charges no interest, and the market maker never goes bust. It is a toy. It says what these rules do, not what your pension will do.</p>
+        <p data-claim="predictable"></p>
+        <p class="note" id="provenance"></p>
+      </article>
+    </div>
+  </main>
+
+  <footer><p>A little world to poke at. The numbers in the stories come from 100 seeds I did not use while tuning.</p></footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
